@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scary Maze Game - Maze Runner </title>
+    <style>
+      
+body {
+    background-color: #000;
+    color: #eee;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    overflow: hidden; 
+    user-select: none;
+}
+
+
+#game-container {
+    position: relative;
+    width: 700px;
+    height: 450px;
+    margin: 20px auto;
+    background-color: #0e0d0d; 
+    border: 3px solid #494848; 
+    border-radius: 5px;
+}
+
+
+#player {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #00FFFF;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    border-radius: 50%;
+}
+
+.wall {
+    position: absolute;
+    background-color: #444343; 
+}
+
+
+#finish-line {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #00FF00; 
+    top: 10px;
+    left: 660px;
+    z-index: 5;
+    border: 2px solid darkgreen;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: darkgreen;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+#finish-line::after {
+    content: 'EXIT';
+}
+
+
+#w1 { top: 50px; left: 0; width: 80px; height: 10px; }
+#w2 { top: 50px; left: 70px; width: 10px; height: 350px; }
+#w3 { top: 0; left: 150px; width: 10px; height: 150px; }
+#w4 { top: 200px; left: 150px; width: 10px; height: 250px; }
+#w5 { top: 50px; left: 220px; width: 10px; height: 350px; }
+#w6 { top: 120px; left: 220px; width: 80px; height: 10px; }
+#w7 { top: 260px; left: 220px; width: 80px; height: 10px; }
+#w8 { top: 0; left: 290px; width: 10px; height: 60px; }
+#w9 { top: 120px; left: 290px; width: 10px; height: 70px; }
+#w10 { top: 330px; left: 290px; width: 10px; height: 120px; }
+#w11 { top: 0; left: 360px; width: 10px; height: 400px; }
+#w12 { top: 440px; left: 360px; width: 200px; height: 10px; }
+#w13 { top: 50px; left: 360px; width: 80px; height: 10px; }
+#w14 { top: 120px; left: 430px; width: 10px; height: 250px; }
+#w15 { top: 0; left: 500px; width: 10px; height: 150px; }
+#w16 { top: 200px; left: 500px; width: 10px; height: 200px; }
+#w17 { top: 50px; left: 500px; width: 150px; height: 10px; }
+#w18 { top: 120px; left: 570px; width: 10px; height: 330px; }
+#w19 { top: 250px; left: 500px; width: 80px; height: 10px; }
+#w20 { top: 180px; left: 640px; width: 10px; height: 200px; }
+#w21 { top: 120px; left: 570px; width: 80px; height: 10px; }
+#w22 { top: 0; left: 690px; width: 10px; height: 50px; }
+#w23 { top: 80px; left: 640px; width: 60px; height: 10px; }
+#w24 { top: 420px; left: 0px; width: 80px; height: 10px; }
+#w25 { top: 330px; left: 70px; width: 90px; height: 10px; }
+#w26 { top: 260px; left: 150px; width: 80px; height: 10px; }
+#w27 { top: 180px; left: 70px; width: 90px; height: 10px; }
+#w28 { top: 380px; left: 430px; width: 80px; height: 10px; }
+
+
+#jump-scare {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none; 
+    z-index: 1000;
+}
+
+#jump-scare img {
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+}
+
+
+
+    </style>
+</head>
+<body>
+
+
+    </h1> Maze Runner</h1>
+    <p>Reach the green exit. Don't touch the walls!</p>
+
+    <div id="game-container">
+        <div id="player"></div>
+
+        <div id="finish-line"></div>
+
+        <div class="wall" id="w1"></div>
+        <div class="wall" id="w2"></div>
+        <div class="wall" id="w3"></div>
+        <div class="wall" id="w4"></div>
+        <div class="wall" id="w5"></div>
+        <div class="wall" id="w6"></div>
+        <div class="wall" id="w7"></div>
+        <div class="wall" id="w8"></div>
+        <div class="wall" id="w9"></div>
+        <div class="wall" id="w10"></div>
+        <div class="wall" id="w11"></div>
+        <div class="wall" id="w12"></div>
+        <div class="wall" id="w13"></div>
+        <div class="wall" id="w14"></div>
+        <div class="wall" id="w15"></div>
+        <div class="wall" id="w16"></div>
+        <div class="wall" id="w17"></div>
+        <div class="wall" id="w18"></div>
+        <div class="wall" id="w19"></div>
+        <div class="wall" id="w20"></div>
+        <div class="wall" id="w21"></div>
+        <div class="wall" id="w22"></div>
+        <div class="wall" id="w23"></div>
+        <div class="wall" id="w24"></div>
+        <div class="wall" id="w25"></div>
+        <div class="wall" id="w26"></div>
+        <div class="wall" id="w27"></div>
+        <div class="wall" id="w28"></div>
+    </div>
+
+
+
+    <div id="jump-scare">
+        
+        <img src="image/maze.jpg">
+    </div>
+
+    <audio id="scream-sound" src="https://www.myinstants.com/media/sounds/jumpscare-scream.mp3" preload="auto"></audio>
+    <audio id="reset-sound" src="https://www.myinstants.com/media/sounds/error_CDOxr4g.mp3" preload="auto"></audio>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+    
+    const player = document.getElementById('player');
+    const walls = document.querySelectorAll('.wall');
+    const finishLine = document.getElementById('finish-line');
+    const jumpScareElement = document.getElementById('jump-scare');
+    const screamSound = document.getElementById('scream-sound');
+    const resetSound = document.getElementById('reset-sound');
+
+    
+    const startPos = { top: 15, left: 15 };
+    let playerPos = { ...startPos };
+    const playerSpeed = 4;
+    let gameActive = true;
+
+  
+    player.style.top = `${playerPos.top}px`;
+    player.style.left = `${playerPos.left}px`;
+
+    
+    function resetPlayer() {
+        resetSound.currentTime = 0;
+        resetSound.play();
+        playerPos = { ...startPos };
+        player.style.top = `${playerPos.top}px`;
+        player.style.left = `${playerPos.left}px`;
+    }
+
+    /**
+     * Checks if the player's new position would overlap with any given element.
+     * @param {number} newLeft - The proposed new left position.
+     * @param {number} newTop - The proposed new top position.
+     * @param {NodeList} elements 
+     * @returns {boolean} - 
+     */
+
+    function checkCollision(newLeft, newTop, elements) {
+        const playerRect = {
+            left: newLeft,
+            top: newTop,
+            right: newLeft + player.offsetWidth,
+            bottom: newTop + player.offsetHeight
+        };
+
+        for (const element of elements) {
+            const elementRect = {
+                left: element.offsetLeft,
+                top: element.offsetTop,
+                right: element.offsetLeft + element.offsetWidth,
+                bottom: element.offsetTop + element.offsetHeight
+            };
+
+            
+            if (playerRect.left < elementRect.right &&
+                playerRect.right > elementRect.left &&
+                playerRect.top < elementRect.bottom &&
+                playerRect.bottom > elementRect.top) {
+                return true; 
+            }
+        }
+        return false; 
+    }
+
+
+    function triggerJumpScare() {
+        if (!gameActive) return; 
+        gameActive = false; 
+        jumpScareElement.style.display = 'block'; 
+        screamSound.play();
+    }
+
+    
+    document.addEventListener('keydown', (e) => {
+        if (!gameActive) return;
+
+        let newTop = playerPos.top;
+        let newLeft = playerPos.left;
+
+      
+        switch (e.key) {
+            case 'ArrowUp':
+                newTop -= playerSpeed;
+                break;
+            case 'ArrowDown':
+                newTop += playerSpeed;
+                break;
+            case 'ArrowLeft':
+                newLeft -= playerSpeed;
+                break;
+            case 'ArrowRight':
+                newLeft += playerSpeed;
+                break;
+            default:
+                return; 
+        }
+
+      
+        if (checkCollision(newLeft, newTop, walls)) {
+            resetPlayer();
+            return; 
+        }
+
+
+        if (checkCollision(newLeft, newTop, [finishLine])) {
+            triggerJumpScare();
+            return;
+        }
+
+    
+        playerPos.top = newTop;
+        playerPos.left = newLeft;
+        player.style.top = `${playerPos.top}px`;
+        player.style.left = `${playerPos.left}px`;
+    });
+});
+
+const input = document.getElementById('typingInput');
+const throttleLog = document.getElementById('throttleLog');
+const debounceLog = document.getElementById('debounceLog');
+
+
+function debounce(fn, delay) {
+      let timer;
+      return function(...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+      };
+    }
+
+    function throttle(fn, limit) {
+      let lastCall = 0;
+      return function(...args) {
+        const now = Date.now();
+        if (now - lastCall >= limit) {
+          lastCall = now;
+          fn.apply(this, args);
+        }
+      };
+    }
+
+    const handleThrottle = throttle((e) => {
+      throttleLog.innerHTML = `<b>Throttle:</b> Typing... "${e.target.value}"`;
+    }, 1000); // once per second
+  
+
+    const handleDebounce = debounce((e) => {
+      debounceLog.innerHTML = `<b>Debounce:</b> Finished typing: "${e.target.value}"`;
+    }, 500); // after 0.5s pause
+
+    input.addEventListener('keyup', (e) => {
+      handleThrottle(e); // real-time limited updates
+      handleDebounce(e); // final result after pause
+    });
+
+
+    </script>
+</body>
+</html> 
